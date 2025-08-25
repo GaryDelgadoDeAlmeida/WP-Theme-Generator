@@ -1,10 +1,26 @@
-import './bootstrap.js';
 /*
  * Welcome to your app's main JavaScript file!
  *
- * This file will be included onto the page via the importmap() Twig function,
- * which should already be in your base.html.twig.
+ * We recommend including the built version of this JavaScript file
+ * (and its CSS file) in your base layout (base.html.twig).
  */
-import './styles/app.css';
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import './styles/index.scss';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+// Views
+import Home from './screens/Home';
+import Page404 from './screens/Page404';
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
+    <React.StrictMode>
+        <BrowserRouter>
+            <Routes>
+                <Route path={"/"} element={<Home />} />
+                <Route path={"*"} element={<Page404 />} />
+            </Routes>
+        </BrowserRouter>
+    </React.StrictMode>
+);
